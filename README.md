@@ -1,13 +1,12 @@
 # Solanki Om Narendra — Interactive Portfolio
 
-A complete static Vite + React + Tailwind CSS portfolio with Framer Motion,
-an isometric Canvas project district, a cinematic intro, an interactive terminal,
-and a Formspree contact drawer.
+Explore Om Solanki’s projects through an isometric campus, a project directory or an interactive terminal. The portfolio uses React, Vite, Tailwind CSS and a Canvas scene. Project descriptions and navigation live in data files.
+
+**[Explore the portfolio](https://solanki-portfolio-v4.vercel.app/)** · [Project data](src/data/portfolio.js) · [Terminal guide](TERMINAL_INTEGRATION.md) · [Content update guide](UPDATE_GUIDE.md)
 
 ## Run locally
 
-Node.js 18 or newer is required by the included Vite version. From the extracted
-folder containing package.json:
+Use Node.js 18 or newer. From the repository root, run the following commands.
 
 ~~~bash
 npm install

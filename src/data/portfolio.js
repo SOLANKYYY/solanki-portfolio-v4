@@ -5,7 +5,7 @@ export const profile = {
   name: 'Solanki Om Narendra',
   role: 'Artificial Intelligence & Machine Learning Undergraduate',
   roleSecondary: 'Software Engineer',
-  bio: "I am an aspiring Artificial Intelligence and Machine Learning engineer with a strong foundation in modern software development. Equipped with hands-on experience across multiple programming languages, I specialize in bridging the gap between core software engineering and intelligent system design. I am passionate about leveraging computer vision, data structures, and smart automation to build impactful, real-world solutions. Constantly eager to learn and adapt, I look forward to collaborating on innovative tech initiatives and challenging engineering roles.",
+  bio: "I’m Om, a computer science student at Jain University in Bengaluru. I study AI and machine learning and build software around the models I train. My projects range from face recognition with OpenCV to a nurse alert system that responds to hand gestures. I’m especially interested in how computer vision can make everyday tools easier to use.",
   dob: 'September 4, 2006',
   location: 'Bengaluru',
   email: 'om.n.solanki49@gmail.com',

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useAnimationVisibility, useReducedMotionPreference } from '../hooks/useMotionPreferences'
 
-const GOLD = ['#f59e0b', '#d97706', '#fbbf24', '#b45309', '#e7a73a', '#c27918']
+const ACCENTS = ['#7df9d9', '#76cbfd', '#b1affd', '#99e0ae', '#66e1f2', '#ebba84']
 const LOTS = [[-.34, -.2], [.02, -.31], [.34, -.12], [-.29, .2], [.07, .18], [.36, .29]]
 const LINKS = [[0, 1], [1, 2], [0, 3], [1, 4], [2, 5], [3, 4], [4, 5]]
 
@@ -55,7 +55,7 @@ export default function ProjectWorld({ projects, visibleIds, onInspect, focusId,
       ctx.translate(x, y + 8)
       ctx.scale(1, .42)
       const gradient = ctx.createRadialGradient(0, 0, 2, 0, 0, u * 1.9)
-      gradient.addColorStop(0, illuminated ? 'rgba(245,158,11,.38)' : 'rgba(0,0,0,.33)')
+      gradient.addColorStop(0, illuminated ? 'rgba(125,255,219,.38)' : 'rgba(0,0,0,.33)')
       gradient.addColorStop(1, 'rgba(0,0,0,0)')
       ctx.fillStyle = gradient
       ctx.beginPath()
@@ -63,18 +63,18 @@ export default function ProjectWorld({ projects, visibleIds, onInspect, focusId,
       ctx.fill()
       if (illuminated) {
         const phase = reduced ? .35 : state.time % 1300 / 1300
-        ctx.strokeStyle = 'rgba(245,158,11,' + (.55 - phase * .48) + ')'
+        ctx.strokeStyle = 'rgba(125,255,219,' + (.55 - phase * .48) + ')'
         ctx.lineWidth = 1.5
         ctx.beginPath()
         ctx.arc(0, 0, u * (1.1 + phase), 0, Math.PI * 2)
         ctx.stroke()
       }
       ctx.restore()
-      polygon([[x, y - u * .72], [x + u * 1.5, y], [x, y + u * .72], [x - u * 1.5, y]], 'rgba(250,243,226,.09)', 'rgba(245,158,11,.28)')
+      polygon([[x, y - u * .72], [x + u * 1.5, y], [x, y + u * .72], [x - u * 1.5, y]], 'rgba(250,243,226,.09)', 'rgba(125,255,219,.28)')
     }
     function structure(building, index, y, illuminated) {
       const { x, u, z } = building
-      const color = GOLD[index % GOLD.length]
+      const color = ACCENTS[index % ACCENTS.length]
       const draw = (px, py, w, h, d) => prism(px, py, w, h, d, color, illuminated)
       switch (index % 6) {
         case 0:
@@ -157,7 +157,7 @@ export default function ProjectWorld({ projects, visibleIds, onInspect, focusId,
         ctx.beginPath()
         ctx.moveTo(buildings[a].x, buildings[a].y)
         ctx.lineTo(buildings[b].x, buildings[b].y)
-        ctx.strokeStyle = illuminated ? 'rgba(245,158,11,.67)' : 'rgba(255,239,204,.09)'
+        ctx.strokeStyle = illuminated ? 'rgba(125,255,219,.67)' : 'rgba(255,239,204,.09)'
         ctx.lineWidth = illuminated ? 1.7 : .8
         ctx.stroke()
       })
@@ -171,7 +171,7 @@ export default function ProjectWorld({ projects, visibleIds, onInspect, focusId,
         const idle = reduced ? 0 : Math.sin(state.time * .00125 + index * .87) * 3.2
         foundation(building, illuminated)
         structure(building, index, building.y - state.lift[index] - idle, illuminated)
-        ctx.fillStyle = illuminated ? '#ffde9c' : 'rgba(255,247,231,.74)'
+        ctx.fillStyle = illuminated ? '#b5ffec' : 'rgba(255,247,231,.74)'
         ctx.font = '500 12px "DM Mono", monospace'
         ctx.textAlign = 'center'
         ctx.fillText(String(index + 1).padStart(2, '0'), building.x, building.y + building.u + 12)

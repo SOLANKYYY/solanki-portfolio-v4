@@ -2,7 +2,7 @@
 export const NAVIGATION = [
   { label: 'Home', href: '#hero' },
   { label: 'About', href: '#about' },
-  { label: 'Journey', href: '#experience' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#arsenal' },
   { label: 'Projects', href: '#projects' },
   { label: 'Terminal', href: '#terminal' },

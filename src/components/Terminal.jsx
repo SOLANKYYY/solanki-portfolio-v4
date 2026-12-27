@@ -179,8 +179,8 @@ export default function Terminal() {
     <section id="terminal" className="terminal-section" aria-labelledby={`${id}-title`}>
       <div className="terminal-container">
         <header className="terminal-heading">
-          <p className="terminal-eyebrow">A CONVERSATION IN COMMANDS</p>
-          <h2 id={`${id}-title`}>Meet Me Through <em>The Terminal</em></h2>
+          <p className="terminal-eyebrow">05 / INTERACTIVE TERMINAL</p>
+          <h2 id={`${id}-title`}>Explore by <em>command.</em></h2>
           <p>Explore my profile, projects, and skills with a command. Type below or tap a shortcut to begin.</p>
         </header>
 

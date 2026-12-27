@@ -20,7 +20,7 @@ export default function ProjectsShowcase({ projects, mode, setMode, onInspect, p
   }
   return (
     <section id="projects" className="portfolio-section project-district" aria-labelledby="projects-title">
-      <SectionHeading number="04" label="SELECTED WORK" id="projects-title" title="Projects with" accent="perspective." description="Explore the architecture of my work. Select a building to open its project dossier, or browse the grid." />
+      <SectionHeading number="04" label="SELECTED WORK" id="projects-title" title="Selected" accent="projects." description="Filter by technology, then open a project for details and source code." />
       <div className="project-toolbar"><p aria-live="polite">{String(matching.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} PROJECTS</p><div className="project-view-toggle" role="group" aria-label="Project view"><button type="button" aria-pressed={mode === 'world'} onClick={() => setMode('world')}><Box size={16} aria-hidden="true" />3D World View</button><button type="button" aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}><Grid2X2 size={16} aria-hidden="true" />Grid View</button></div></div>
       <div className="filter-pills project-filters" role="group" aria-label="Filter projects by technology">{tags.map(tag => <button type="button" key={tag} aria-pressed={filter === tag} onClick={() => { setFilter(tag); setFocusId(null) }}>{tag}</button>)}</div>
       {mode === 'world' ? <ProjectWorld projects={projects} visibleIds={visibleIds} onInspect={onInspect} focusId={focusId} onFocusComplete={finishFocus} paused={paused} /> : <ProjectGrid projects={matching} onInspect={onInspect} />}

@@ -46,7 +46,7 @@
 .terminal-entry p { margin: 0 0 10px; }
 .terminal-echo { color: var(--ink); white-space: pre-wrap; }
 .terminal-prompt { color: var(--terminal-mint); }
-.terminal-result { color: var(--mint); }
+.terminal-result { color: #c5d6d2; }
 .terminal-result a { color: var(--mint); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .terminal-result a:hover { color: var(--ink); }
 .terminal-result code { padding: 2px 5px; border-radius: 4px; background: #74ffd517; color: var(--mint); font: inherit; }
@@ -63,7 +63,7 @@
 .terminal-form label { display: block; margin-bottom: 10px; font-size: 1rem; overflow-wrap: anywhere; }
 .terminal-input-row { display: flex; gap: 10px; align-items: center; }
 .terminal-input-row input { flex: 1; width: 0; min-width: 0; min-height: 46px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #ffffff05; color: var(--ink); caret-color: var(--mint); font: inherit; font-size: 16px; }
-.terminal-input-row input::placeholder { color: var(--mint); opacity: 1; }
+.terminal-input-row input::placeholder { color: var(--muted); opacity: 1; }
 .terminal-input-row button, .terminal-completions button, .terminal-minimized button { min-height: 44px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; font: inherit; font-size: 14px; color: var(--mint); background: #74ffd517; }
 .terminal-input-row button:hover:not(:disabled), .terminal-completions button:hover { background: #74ffd530; }
 .terminal-input-row button:disabled { opacity: .45; cursor: not-allowed; }

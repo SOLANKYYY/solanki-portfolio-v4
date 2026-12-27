@@ -1,84 +1,21 @@
-# Integrating the portfolio update
+# Maintaining the portfolio
 
-The complete project archive already contains all updated source files, original
-assets, configuration, and the lockfile. Extract it into a new folder, run
-npm install, then npm run dev. No placeholder endpoint or environment value is
-required.
+## Content
 
-## Where the components are imported
+Edit [portfolio.js](src/data/portfolio.js) for the profile, social links, education, experience, skills, hackathons, projects and contact form. The grid, project drawer, search and terminal share that data. Set a project’s optional `live` property to show its demo link and `research` to include it in the research list.
 
-The complete src/App.jsx in the archive imports:
+Keep project URLs public. When adding a project, choose an icon from [ProjectCover.jsx](src/components/ProjectCover.jsx) and assign a unique position in the `LOTS` array in [ProjectWorld.jsx](src/components/ProjectWorld.jsx). Add connections in `LINKS` using zero-based project indices.
 
-~~~jsx
-import Preloader from './components/Preloader'
-import FloatingBackground from './components/FloatingBackground'
-import ContactModal from './components/ContactModal'
-import Hero from './components/Hero'
-import About from './components/About'
-import JourneySection from './components/JourneySection'
-import Skills from './components/Skills'
-import ProjectsShowcase from './components/ProjectsShowcase'
-import Terminal from './components/Terminal'
-import Contact from './components/Contact'
-~~~
+The short display name and role are in [Hero.jsx](src/components/Hero.jsx). The full name appears in the profile, terminal and footer. Replace the portrait and résumé at `public/profile.jpg` and `public/resume.pdf`. For a name change, check the title in `index.html`, logo, résumé filename and terminal prompt as well.
 
-App owns the intro status, measured Hero title refs, active project view, contact
-drawer state, project drawer state, and quick-search state. The complete App.jsx
-includes all props, callbacks, and all seven sections. Use that full file instead
-of merging the older OverviewSections component into the new layout.
+## Layout and motion
 
-Preloader, FloatingBackground, ContactModal, and DialogFrame each import their own
-component CSS. src/main.jsx imports the existing src/index.css followed by
-src/styles/sequence.css; this order ensures that the new page theme wins over
-legacy layout rules.
+[App.jsx](src/App.jsx) owns the project view and dialogs. Keep section IDs and [navigation.js](src/data/navigation.js) in sync. The first five navigation entries appear in the desktop center bar. Terminal and contact have dedicated controls.
 
-## If updating an existing working copy
+Edit `src/index.css` for shared colors and buttons, `src/styles/orbit.css` for the header and hero, and `src/styles/sequence.css` for content sections. The terminal and dialogs also have component stylesheets.
 
-Copy the archive's complete src directory and its index.html and tailwind.config.js.
-Retain the included public/profile.jpg, public/resume.pdf, package.json and
-package-lock.json. The source data and these assets have not changed. Existing
-installed dependencies are sufficient.
+The art direction pairs `public/fjord.webp` with a transparent render of the Orbit model at `public/orbit.webp`. If the scene changes, refresh this static fallback from a paused frame. Keep the canvas and landscape waterlines aligned at 81.5% of the scene height.
 
-The new components depend on the included src/hooks/useMotionPreferences.js,
-src/lib/intro.js, src/lib/contactForm.js and src/data/navigation.js.
-Copying only Preloader.jsx or ContactModal.jsx without these support files will
-not provide the full integration.
+## Before publishing
 
-## Intro behavior
-
-The Hero always mounts beneath the intro, so the destination word positions are
-measurable. App passes stable first/rest refs to both Hero and Preloader. The
-preloader reveals the page during the flight and releases inert/focus/scroll
-state after completion. Only opacity is animated on the page wrapper, preserving
-the measured word coordinates.
-
-To replay the intro for your own review, remove only its storage key and reload:
-
-~~~js
-localStorage.removeItem('solanki:cinematic-intro:v1')
-location.reload()
-~~~
-
-Do this on the home URL without a deep-link hash and with reduced motion disabled.
-Visitors can always choose Skip intro or press Escape.
-
-## Contact behavior
-
-Contact.jsx receives App's onMessage callback. The callback opens ContactModal;
-the page itself contains only the contact invitation and links.
-
-ContactModal receives open and onClose props and stays mounted so a draft survives
-closing. DialogFrame handles native modal focus behavior, overlay dismissal,
-Escape, and the panel animation. The existing Formspree URL is read directly from
-src/data/portfolio.js. Keep the actual account endpoint there if you later change
-Formspree accounts; it is not a secret or an API key.
-
-## Build and checks
-
-~~~bash
-npm run build
-node --test scripts/verify-sequence.mjs
-~~~
-
-The checks inject fake request functions and do not send email. Email receipt,
-live browser visuals and device frame rates were not verified in this update.
+Run the checks in the [README](README.md). Test narrow and wide viewports, reduced motion, WebGL disabled, keyboard navigation, the résumé download, both project layouts and contact validation. Mock Formspree requests in automated tests to avoid sending messages.

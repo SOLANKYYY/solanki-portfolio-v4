@@ -40,6 +40,7 @@ export function createRenderer(canvas, context) {
     camera.top = .47 * span
     camera.bottom = -.53 * span
     camera.updateProjectionMatrix()
+    canvas.dataset.quality = low ? 'light' : 'full'
     screen.material.uniforms.aspect.value = w / h
     draw()
   }

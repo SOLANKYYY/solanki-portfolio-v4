@@ -54,7 +54,7 @@ function CommandOutput({ entry }) {
     case 'skills':
       return <div className="terminal-groups">{skillGroups.map(group => <div key={group.title}><h4>{group.title}</h4><p>{group.skills.map(skill => group.badgeMap?.[skill] ? `${skill} (${group.badgeMap[skill]})` : skill).join(' · ')}</p></div>)}{IOT_WORK.length > 0 && <div><h4>IoT · project experience</h4>{IOT_WORK.map(item => <p key={item.title}>{item.detail}</p>)}</div>}</div>
     case 'projects':
-      return <div className="terminal-groups">{projects.map((project, index) => <div key={project.title}><h4>{String(index + 1).padStart(2, '0')} / {project.title}</h4><p>{project.description}</p><p className="terminal-muted">{project.tags.join(' · ')}</p>{project.github && <ExternalLink href={project.github}>GitHub ↗ {project.github}</ExternalLink>}</div>)}{IOT_WORK.map(item => <div key={item.title}><h4>IoT / {item.title}</h4><p>{item.detail}</p><p className="terminal-muted">Repository link not supplied in the portfolio.</p></div>)}</div>
+      return <div className="terminal-groups">{projects.map((project, index) => <div key={project.title}><h4>{String(index + 1).padStart(2, '0')} / {project.title}</h4><p>{project.description}</p><p className="terminal-muted">{project.tags.join(' · ')}</p>{project.github && <ExternalLink href={project.github}>GitHub ↗ {project.github}</ExternalLink>}</div>)}{IOT_WORK.map(item => <div key={item.title}><h4>IoT / {item.title}</h4><p>{item.detail}</p><p className="terminal-muted">Built for the NavaNIEti National Hackathon.</p></div>)}</div>
     case 'education':
       return <div className="terminal-groups">{education.map(item => <div key={item.institution}><h4>{item.institution}</h4><p>{item.degree}{item.period && ` · ${item.period}`}</p><p>{item.detail} {item.stat}</p></div>)}</div>
     case 'contact':
@@ -181,7 +181,7 @@ export default function Terminal() {
         <header className="terminal-heading">
           <p className="terminal-eyebrow">05 / INTERACTIVE TERMINAL</p>
           <h2 id={`${id}-title`}>Explore by <em>command.</em></h2>
-          <p>Explore my profile, projects, and skills with a command. Type a command or tap a shortcut.</p>
+          <p>Type help to see what you can ask, or tap a shortcut below.</p>
         </header>
 
         <div className="terminal-shortcuts" role="group" aria-label="Run a terminal command">
@@ -221,7 +221,6 @@ export default function Terminal() {
             )}
           </div>
         )}
-        <p className="terminal-footnote">A small window into how I think, build, and learn.</p>
       </div>
     </section>
   )

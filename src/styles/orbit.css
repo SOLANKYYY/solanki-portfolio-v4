@@ -105,7 +105,7 @@
   .nav-links a[aria-current]::after { display: none; }
   .nav-links a:nth-last-child(-n+2), .nav-actions .menu-toggle { display: flex; }
   .nav-actions .talk { margin: 0 8px; height: 36px; gap: 8px; font-size: 13px; padding: 0 14px; }
-  .nav-actions .menu-toggle { margin-right: -10px; }
+  .nav-actions { margin-right: -10px; }
   .hero { min-height: max(830px, 100svh); align-items: flex-start; padding: max(93px,11svh) var(--margin) 445px; }
   .landscape { top: auto; height: 56%; background-size: 100% 100%, 190% 100%; background-position: center, 94% center; mask-image: linear-gradient(transparent,#000 28%); }
   .hero h1 { font-size: clamp(70px, 19vw, 104px); }

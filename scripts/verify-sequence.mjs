@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { nightProbe } from '../src/scene/materials.js'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
@@ -130,4 +132,29 @@ test('the rendered document follows all seven sections and preserves profile con
   assert.ok(html.includes('Send a Message'))
   assert.ok(!html.includes('class="contact-modal-form"'), 'The contact form must remain outside the static page')
   assert.ok(!html.includes('action="' + contact.formEndpoint + '"'))
+})
+
+test('night environment uses linear HDR radiance and finite texels', () => {
+  const probe = nightProbe()
+  assert.ok(probe.image.data instanceof Float32Array)
+  assert.ok(probe.image.data.every(Number.isFinite))
+  assert.ok(probe.image.data.some(value => value > 1))
+  assert.equal(probe.image.width, 2 * probe.image.height)
+  probe.dispose()
+})
+
+test('local artwork and static fallback are WebP assets', () => {
+  for (const name of ['orbit', 'fjord']) {
+    const bytes = readFileSync(path.join(root, 'public', name + '.webp'))
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+    assert.ok(bytes.length > 1000)
+  }
+})
+
+test('each project has a unique repository and the featured demos use HTTPS', () => {
+  assert.equal(new Set(projects.map(project => project.github)).size, projects.length)
+  projects.forEach(project => assert.match(project.github, /^https:\/\/github.com\/SOLANKYYY\//))
+  for (const name of ['RetinaBridge', 'Flat & Fork']) {
+    assert.equal(new URL(projects.find(p => p.title === name).live).protocol, 'https:')
+  }
 })

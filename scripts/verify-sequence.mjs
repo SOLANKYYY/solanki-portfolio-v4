@@ -144,7 +144,7 @@ test('night environment uses linear HDR radiance and finite texels', () => {
 })
 
 test('local artwork and static fallback are WebP assets', () => {
-  for (const name of ['orbit', 'fjord']) {
+  for (const name of ['orbit', 'helix', 'pulse', 'fjord']) {
     const bytes = readFileSync(path.join(root, 'public', name + '.webp'))
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
     assert.ok(bytes.length > 1000)

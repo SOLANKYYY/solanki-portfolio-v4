@@ -132,7 +132,7 @@
 .scene-controls button { display: grid; place-items: center; height: 41px; width: 41px; background: #07131175; border-radius: 50%; border: 1px solid #cefff642; backdrop-filter: blur(12px); }
 .scene-controls button:hover { color: var(--mint); border-color: var(--mint); }
 .scene-controls svg { width: 18px; }
-.scene-controls button:nth-child(3) svg { width: 15px; fill: currentColor; }
+.scene-controls .play-toggle svg { width: 15px; fill: currentColor; }
 @media (max-width: 800px) {
   .scene { top: auto; bottom: 0; height: 56%; width: min(128vw, 530px); left: 50%; }
   .scene-controls span { font-size: 10px; margin-right: 4px; }
@@ -145,15 +145,14 @@
 @media (max-width: 800px) {
   .hero::after { height: 10%; background: linear-gradient(transparent,#030909cb 55%,#060b0c); }
 }
-.scene:not(.ready)::before {
-  content: '';
+.scene-poster {
   position: absolute;
   left: 0;
   top: 47%;
   transform: translateY(-47%);
   width: 100%;
   aspect-ratio: 967/960;
-  background: url(/orbit.webp) center/contain no-repeat;
+  mask-image: linear-gradient(transparent, #000 13%, #000 68%, transparent 83%);
 }
 @media (min-width: 550px) and (max-width: 800px) {
   .hero { padding-bottom: 520px; }

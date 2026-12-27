@@ -14,7 +14,7 @@ The short display name and role are in [Hero.jsx](src/components/Hero.jsx). The 
 
 Edit `src/index.css` for shared colors and buttons, `src/styles/orbit.css` for the header and hero, and `src/styles/sequence.css` for content sections. The terminal and dialogs also have component stylesheets.
 
-The art direction pairs `public/fjord.webp` with a transparent render of the Orbit model at `public/orbit.webp`. If the scene changes, refresh this static fallback from a paused frame. Keep the canvas and landscape waterlines aligned at 81.5% of the scene height.
+The art direction pairs `public/fjord.webp` with transparent renders in `public/orbit.webp`, `public/helix.webp` and `public/pulse.webp`. If the scene changes, refresh these images from paused frames. Keep the canvas and landscape waterlines aligned at 81.5% of the scene height.
 
 ## Before publishing
 

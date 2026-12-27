@@ -23,7 +23,12 @@ export default function OrbitalScene({ paused }) {
       engine.current?.play(false)
       setReady(false)
     }
-    const restore = () => { engine.current?.redraw(); setReady(true) }
+    function restore() {
+      if (engine.current) {
+        engine.current.redraw()
+        setReady(true)
+      }
+    }
     node.addEventListener('webglcontextlost', lost)
     node.addEventListener('webglcontextrestored', restore)
     import('../scene/renderer').then(({createRenderer}) => {
@@ -47,14 +52,15 @@ export default function OrbitalScene({ paused }) {
   return (
     <>
       <div className={'scene' + (ready ? ' ready' : '')}>
+        {!ready && <img className="scene-poster" src={'/' + names[index].toLowerCase() + '.webp'} alt="" />}
         <canvas ref={canvas} aria-hidden="true" />
       </div>
-      {ready && <div className="scene-controls" role="group" aria-label="3D sculpture controls">
+      <div className="scene-controls" role="group" aria-label="3D sculpture controls">
         <span aria-live="polite"><b>0{index + 1}</b> / 03 <em>{names[index]}</em></span>
         <button aria-label="Previous sculpture" onClick={() => setIndex((index + 2) % 3)}><ArrowLeft /></button>
-        <button aria-label={playing ? 'Pause animation' : 'Play animation'} onClick={() => setPlaying(!playing)}>{playing ? <Pause /> : <Play />}</button>
+        {ready && <button className="play-toggle" aria-label={playing ? 'Pause animation' : 'Play animation'} onClick={() => setPlaying(!playing)}>{playing ? <Pause /> : <Play />}</button>}
         <button aria-label="Next sculpture" onClick={() => setIndex((index + 1) % 3)}><ArrowRight /></button>
-      </div>}
+      </div>
     </>
   )
 }

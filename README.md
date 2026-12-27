@@ -48,4 +48,4 @@ The hero loads its Three.js code separately. The illustrated night landscape is 
 | Particles | Seeded points drift and pulse in the vertex shader |
 | Motion blur | Seven exposure samples during model transitions, confined to the canvas |
 
-[renderer.js](src/scene/renderer.js) reduces resolution and disables volumetric light, reflections and motion blur after two slow frame windows. It also starts in light mode if floating-point render targets are unavailable. The canvas stops animating off screen, behind dialogs and in hidden tabs. Reduced-motion preferences start it paused. Browsers without WebGL2 display a static render.
+[renderer.js](src/scene/renderer.js) reduces resolution and disables volumetric light, reflections and motion blur after two slow frame windows. It also starts in light mode if floating-point render targets are unavailable. The canvas stops animating off screen, behind dialogs and in hidden tabs. Reduced-motion preferences start it paused. Browsers without WebGL2 can switch between three static renders.

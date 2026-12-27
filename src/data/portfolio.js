@@ -1,6 +1,3 @@
-// Central content module — every string here mirrors the original single-file
-// portfolio verbatim, plus the new LeetCode/DSA project entry.
-
 export const profile = {
   name: 'Solanki Om Narendra',
   role: 'Artificial Intelligence & Machine Learning Undergraduate',
@@ -139,6 +136,27 @@ export const hackathons = [
 
 export const projects = [
   {
+    title: 'RetinaBridge',
+    description: 'A research prototype that grades retinal photographs and shows which regions influenced the prediction.',
+    tags: ['Computer Vision', 'MATLAB', 'ONNX'],
+    icon: 'eye',
+    impact: 'I exported the trained model from MATLAB to ONNX so a Python service can run it. The dashboard pairs the original photograph with a Grad-CAM overlay and vessel candidates for human review.',
+    metrics: [{ label: 'DOMAIN', value: 'Medical imaging' }, { label: 'OUTPUT', value: 'Retinopathy grade' }],
+    github: 'https://github.com/SOLANKYYY/RetinaBridge',
+    live: 'https://retina-bridge.vercel.app/',
+  },
+  {
+    title: 'Flat & Fork',
+    description: 'Flatmates vote on meals, share kitchen duties and arrange handovers when someone is away.',
+    tags: ['Next.js', 'Supabase', 'PostgreSQL'],
+    icon: 'utensils',
+    impact: 'Residents and cooks have separate views of the same plan. If someone is away, a flatmate at home can take over an unfinished duty for that day.',
+    metrics: [{ label: 'DOMAIN', value: 'Shared living' }, { label: 'ROLES', value: 'Residents and cooks' }],
+    github: 'https://github.com/SOLANKYYY/flat-and-fork',
+    live: 'https://flat-and-fork.vercel.app/',
+  },
+  {
+    research: true,
     title: 'CTI Event Classification over Sysmon Logs',
     description: 'Predicting MITRE ATT&CK tactics from Sysmon logs utilizing dimensionality reduction techniques.',
     tags: ['Autoencoders', 'LDA'],
@@ -149,7 +167,7 @@ export const projects = [
   },
   {
     title: 'Dual-Threshold Face Recognition',
-    description: 'High-accuracy secure visual access system leveraging OpenCV with proprietary threshold mechanics.',
+    description: 'An OpenCV system that checks two confidence thresholds before accepting a face match.',
     tags: ['OpenCV', 'Computer Vision'],
     icon: 'scan-face',
     impact: 'Adds a two-stage confidence check to visual identity verification for more deliberate access decisions.',
@@ -157,8 +175,9 @@ export const projects = [
     github: 'https://github.com/SOLANKYYY/Dual-Threshold-Face-Auth',
   },
   {
+    research: true,
     title: 'Health Predictive Analytics',
-    description: 'Advanced framework combining Ordinary Differential Equations (ODE) and Machine Learning models for health forecasting.',
+    description: 'A forecasting experiment that combines differential equations with machine learning to model changes over time.',
     tags: ['ODE', 'ML Forecasting'],
     icon: 'activity',
     impact: 'Combines mathematical disease dynamics with machine learning to explore and forecast health-system behavior.',
@@ -175,6 +194,7 @@ export const projects = [
     github: 'https://github.com/SOLANKYYY/Spam-Email-Detection-ML-Project',
   },
   {
+    research: true,
     title: 'Same-Data LLM Comparison',
     description: 'Benchmarking framework that runs identical datasets and prompts across multiple LLMs to compare output quality.',
     tags: ['LLMs', 'Benchmarking'],
@@ -185,13 +205,12 @@ export const projects = [
   },
   {
     title: 'LeetCode Solutions & DSA Problem Solving',
-    description: 'Optimized data structures and algorithms implementations in Python & C++, covering Dynamic Programming, Graphs, Trees, and Array patterns with detailed complexity analysis.',
-    tags: ['Data Structures', 'Algorithms', 'Python', 'C++', 'Problem Solving'],
+    description: 'Java solutions organized by problem number and topic, with each implementation alongside its problem statement.',
+    tags: ['Algorithms', 'Java'],
     icon: 'code-2',
-    impact: 'Documents reusable problem-solving patterns across core data structures and algorithms with complexity analysis.',
-    metrics: [{ label: 'DOMAIN', value: 'Core CS' }, { label: 'LANGUAGES', value: 'Python + C++' }],
-    // TODO: replace with the actual repository URL
-    github: 'https://github.com/SOLANKYYY/leetcode-dsa-solutions',
+    impact: 'The topic index makes it easy to revisit techniques such as sliding windows, stacks and backtracking.',
+    metrics: [{ label: 'DOMAIN', value: 'Core CS' }, { label: 'LANGUAGE', value: 'Java' }],
+    github: 'https://github.com/SOLANKYYY/LeetCode-Solutions',
   },
 ]
 

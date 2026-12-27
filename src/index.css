@@ -50,7 +50,7 @@ button:disabled { cursor: wait; }
 .coordinates { position: absolute; bottom: 22px; right: 24px; }
 .world-legend { position: absolute; bottom: 22px; left: 24px; }
 .drawer-cover { position: relative; overflow: hidden; margin-bottom: 32px; }
-.drawer-cover canvas { display: block; width: 100%; }
+.drawer-cover .project-art { display: block; width: 100%; }
 .drawer-cover > span { position: absolute; top: 16px; left: 16px; color: var(--mint); font: 11px 'DM Mono',monospace; }
 .drawer-copy, .impact p { color: var(--muted); line-height: 1.75; }
 .impact { padding-left: 18px; border-left: 2px solid var(--mint); margin: 30px 0; }

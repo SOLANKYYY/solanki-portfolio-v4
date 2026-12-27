@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 import { useAnimationVisibility, useReducedMotionPreference } from '../hooks/useMotionPreferences'
 
 const ACCENTS = ['#7df9d9', '#76cbfd', '#b1affd', '#99e0ae', '#66e1f2', '#ebba84']
-const LOTS = [[-.34, -.2], [.02, -.31], [.34, -.12], [-.29, .2], [.07, .18], [.36, .29]]
-const LINKS = [[0, 1], [1, 2], [0, 3], [1, 4], [2, 5], [3, 4], [4, 5]]
+// Stagger rows to separate the eight selectable buildings even on phones.
+const LOTS = [[-.25,-.17],[0,-.17],[.25,-.17],[-.37,.075],[.37,.075],[-.23,.29],[0,.20],[.23,.29]]
+const LINKS = [[0, 1], [1, 2], [0, 3], [2, 4], [1, 6], [3, 5], [4, 7], [5, 6], [6, 7]]
 
 export default function ProjectWorld({ projects, visibleIds, onInspect, focusId, onFocusComplete, paused = false }) {
   const canvasRef = useRef(null)
@@ -25,12 +26,12 @@ export default function ProjectWorld({ projects, visibleIds, onInspect, focusId,
     let pointerDirty = false
 
     function project(x, y) {
-      return { x: width / 2 + ((x - y) * width * .5 + state.cx) * state.zoom, y: height * .52 + ((x + y) * height * .245 + state.cy) * state.zoom }
+      return { x: width / 2 + (x * width + state.cx) * state.zoom, y: height * .52 + (y * height + state.cy) * state.zoom }
     }
     function lot(index) {
       const position = LOTS[index % LOTS.length]
       const point = project(position[0], position[1])
-      const u = Math.max(26, Math.min(65, width * .048)) * state.zoom
+      const u = Math.min(height * .074, width * .062) * state.zoom
       return { ...point, u, z: u * (1.9 + index % 3 * .3) }
     }
     function polygon(points, fill, stroke, line = 1) {

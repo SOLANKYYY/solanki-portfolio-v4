@@ -181,7 +181,7 @@ export default function Terminal() {
         <header className="terminal-heading">
           <p className="terminal-eyebrow">05 / INTERACTIVE TERMINAL</p>
           <h2 id={`${id}-title`}>Explore by <em>command.</em></h2>
-          <p>Explore my profile, projects, and skills with a command. Type below or tap a shortcut to begin.</p>
+          <p>Explore my profile, projects, and skills with a command. Type a command or tap a shortcut.</p>
         </header>
 
         <div className="terminal-shortcuts" role="group" aria-label="Run a terminal command">

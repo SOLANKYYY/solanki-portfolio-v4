@@ -3,7 +3,7 @@ import { education, experience, hackathons, projects } from '../data/portfolio'
 import SectionHeading from './SectionHeading'
 
 export default function JourneySection() {
-  const researchHighlights = [projects[0], projects[2], projects[4]]
+  const researchHighlights = projects.filter(project => project.research)
   return (
     <section id="experience" className="portfolio-section journey-section" aria-labelledby="journey-title">
       <SectionHeading number="02" label="THE JOURNEY" id="journey-title" title="Education &" accent="Experience." />

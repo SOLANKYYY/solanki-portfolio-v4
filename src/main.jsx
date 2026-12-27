@@ -1,5 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource/dm-mono/400.css'
 import App from './App.jsx'
 import './index.css'
 import './styles/sequence.css'

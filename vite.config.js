@@ -9,6 +9,13 @@ export default defineConfig({
     open: true,
   },
   build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.endsWith("/three.core.js")) return "three-core"
+        },
+      },
+    },
     outDir: 'dist',
     sourcemap: false,
   },

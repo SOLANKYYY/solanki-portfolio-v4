@@ -69,7 +69,7 @@ function gyroscope(parent, metal, chrome, neon) {
   return t => {
     rings[0].rotation.set(.33 + Math.sin(t * .25) * .21, .89 + Math.sin(t * .32) * .19, t * .12, 'YXZ')
     rings[1].rotation.set(.9 + Math.sin(.45 * t) * .55, -.5, -t * .21, 'YXZ')
-    rings[2].rotation.set(.25, -.64 + Math.sin(t * .5) * .73, t * .26)
+    rings[2].rotation.set(.25, -.26 + Math.sin(t * .5) * .78, t * .26)
     parent.rotation.z = -.59 + .1 * Math.sin(.31 * t)
   }
 }
@@ -117,7 +117,7 @@ export function sculpture(scene) {
   pivot.add(light)
   const orbit = new T.Group()
   pivot.add(orbit)
-  mesh(orbit, new T.TorusGeometry(2.18, .0035, 6, 384), new T.MeshBasicMaterial({color: 0x7dc5bb}))
+  mesh(orbit, new T.TorusGeometry(2.18, .0048, 6, 384), new T.MeshBasicMaterial({color: 0x7dc5bb}))
   for (const [angle, size] of [[.3, .06], [2.91, .035], [4.52, .022]]) {
     const dot = mesh(orbit, new T.SphereGeometry(size, 24, 16), size > .04 ? chrome : neon)
     dot.position.set(2.18 * Math.cos(angle), 2.18 * Math.sin(angle), 0)
@@ -134,8 +134,7 @@ export function sculpture(scene) {
     models[index].animate(time)
     core.visible = index !== 1
     lattice.rotation.set(.1 * time, -.13 * time, 0)
-    orbit.rotation.set(1.31, 0, -.35 + .26 * time, 'ZXY')
-    orbit.rotation.z = -.35 + .09 * Math.sin(time * .3)
+    orbit.rotation.set(1.31, 0, -.35 + .09 * Math.sin(time * .3), 'ZXY')
     orbit.children.forEach((child, i) => {
       if (i) {
         const a = time * .21 + [0, .3, 2.91, 4.52][i]

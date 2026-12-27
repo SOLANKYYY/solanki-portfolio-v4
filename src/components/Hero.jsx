@@ -1,10 +1,12 @@
+import OrbitalScene from './OrbitalScene'
 import { ArrowDown, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { profile } from '../data/portfolio'
 
-export default function Hero() {
+export default function Hero({ paused }) {
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="landscape" aria-hidden="true" />
+      <OrbitalScene paused={paused} />
       <div className="hero-copy">
         <p className="availability"><i />Open to opportunities</p>
         <h1 id="hero-title">Om<br/>Solanki<span>.</span></h1>
